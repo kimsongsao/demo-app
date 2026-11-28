@@ -12,6 +12,7 @@ class StudentController extends Controller
      */
     public function index()
     {
+        // Retrieve students with pagination (10 per page)
         $students = Student::orderBy('id', 'asc')->paginate(10);
         return view('students.index', compact('students'));
     }
